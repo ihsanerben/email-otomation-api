@@ -7,6 +7,8 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class EmailService {
@@ -21,6 +23,7 @@ public class EmailService {
     public SendResult send(CampaignRequest request, byte[] cv, String filename) {
         int sent = 0;
         int failed = 0;
+        List<String> failedRecipients = new ArrayList<>();
 
         for (int i = 0; i < request.recipients().size(); i++) {
             try {
@@ -35,6 +38,7 @@ public class EmailService {
                 sent++;
             } catch (Exception exception) {
                 failed++;
+                failedRecipients.add(request.recipients().get(i));
             }
 
             if (i < request.recipients().size() - 1) {
@@ -46,6 +50,6 @@ public class EmailService {
                 }
             }
         }
-        return new SendResult(request.recipients().size(), sent, failed);
+        return new SendResult(request.recipients().size(), sent, failed, failedRecipients);
     }
 }

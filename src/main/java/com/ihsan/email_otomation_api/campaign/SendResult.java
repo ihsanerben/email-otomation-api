@@ -1,4 +1,6 @@
 package com.ihsan.email_otomation_api.campaign;
 
-public record SendResult(int total, int sent, int failed) {
+import java.util.List;
+
+public record SendResult(int total, int sent, int failed, List<String> failedRecipients) {
 }

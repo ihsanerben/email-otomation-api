@@ -16,9 +16,9 @@ Ardından `./run.sh` komutunu çalıştır. Gmail normal hesap şifresi yerine i
 ## Kampanya oluşturma
 
 ```bash
-curl -X POST http://localhost:8080/api/emails \
+curl -X POST http://localhost:8086/api/emails \
   -F 'email={"subject":"Backend Developer Başvurusu","body":"Merhaba, özgeçmişimi değerlendirmeniz için iletiyorum. İyi çalışmalar.","recipients":["ik@firma1.com","jobs@firma2.com"],"delaySeconds":30};type=application/json' \
   -F 'cv=@/tam/yol/cv.pdf;type=application/pdf'
 ```
 
-İstek bütün mailler gönderilince `{"total":2,"sent":2,"failed":0}` benzeri bir sonuç döndürür.
+İstek bütün mailler gönderilince `{"total":2,"sent":2,"failed":0,"failedRecipients":[]}` benzeri bir sonuç döndürür.
